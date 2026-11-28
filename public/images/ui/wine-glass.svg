@@ -1,0 +1,12 @@
+<svg viewBox="0 0 100 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Wine Glass Silhouette for Preloader -->
+  <!-- Glass Rim & Bowl Outline -->
+  <path d="M 18 10 C 18 80, 24 120, 50 120 C 76 120, 82 80, 82 10" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+  <!-- Rim ellipse subtle highlight -->
+  <ellipse cx="50" cy="10" rx="32" ry="4" stroke="#D4AF37" stroke-width="1.5" opacity="0.4"/>
+  <!-- Stem -->
+  <line x1="50" y1="120" x2="50" y2="215" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+  <!-- Base -->
+  <ellipse cx="50" cy="218" rx="28" ry="5" stroke="#D4AF37" stroke-width="2.5" opacity="0.6"/>
+  <path d="M 22 218 C 22 222, 78 222, 78 218" stroke="#D4AF37" stroke-width="1.5" opacity="0.4"/>
+</svg>

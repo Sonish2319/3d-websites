@@ -1,0 +1,21 @@
+<svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- MUSTANG Himalayan Mountain Peak Crest -->
+  <g stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Center Highest Peak -->
+    <path d="M 100 12 L 130 52 L 100 44 L 70 52 Z" fill="url(#goldGrad)" opacity="0.9"/>
+    <!-- Left Flanking Peak -->
+    <path d="M 72 32 L 50 56 L 68 53 Z" fill="url(#goldGrad)" opacity="0.75"/>
+    <!-- Right Flanking Peak -->
+    <path d="M 128 32 L 150 56 L 132 53 Z" fill="url(#goldGrad)" opacity="0.75"/>
+    <!-- Crest Base Line -->
+    <line x1="40" y1="62" x2="160" y2="62" stroke="#D4AF37" stroke-width="1.5" opacity="0.5"/>
+    <circle cx="100" cy="62" r="2" fill="#D4AF37"/>
+  </g>
+  <defs>
+    <linearGradient id="goldGrad" x1="100" y1="12" x2="100" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7E7CE"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8C6E1E"/>
+    </linearGradient>
+  </defs>
+</svg>
