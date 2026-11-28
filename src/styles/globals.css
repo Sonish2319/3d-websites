@@ -96,6 +96,14 @@ html.lenis, html.lenis body {
   background-size: 32px 32px;
 }
 
+/* Hide default cursor on fine-pointer devices (custom cursor active) */
+@media (pointer: fine) {
+  html.has-motion body,
+  html.has-motion body * {
+    cursor: none !important;
+  }
+}
+
 /* Reduced motion safeguard */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {

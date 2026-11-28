@@ -103,14 +103,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${serifFont.variable} ${sansFont.variable} dark has-motion`}>
+    <html suppressHydrationWarning lang="en" className={`${serifFont.variable} ${sansFont.variable} dark has-motion`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-mustang-950 text-mustang-cream-100 antialiased selection:bg-mustang-700 selection:text-mustang-cream-50 min-h-screen flex flex-col justify-between">
+      <body suppressHydrationWarning className="bg-mustang-950 text-mustang-cream-100 antialiased selection:bg-mustang-700 selection:text-mustang-cream-50 min-h-screen flex flex-col justify-between">
         <SmoothScrollProvider>
           <CustomCursor />
           <WineGlassLoader />
