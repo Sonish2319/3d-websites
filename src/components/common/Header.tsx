@@ -5,12 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { BRAND, NAV_LINKS } from "@/lib/constants";
-import { Menu, X, ShieldCheck, Volume2, VolumeX } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [audioPlaying, setAudioPlaying] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -58,7 +57,8 @@ export function Header() {
         {/* Desktop Navigation Links */}
         <nav className="hidden lg:flex items-center gap-8" aria-label="Main Navigation">
           {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive =
+              link.href === "/" ? pathname === "/" : pathname === link.href;
             return (
               <Link
                 key={link.href}
@@ -78,14 +78,14 @@ export function Header() {
           })}
         </nav>
 
-        {/* Status Actions */}
+        {/* Primary Contact CTA */}
         <div className="hidden sm:flex items-center gap-4">
           <Link
-            href="/dealers"
+            href="/contact"
             className="text-[11px] uppercase tracking-[0.2em] px-4 py-2 rounded-full border border-mustang-gold/40 text-mustang-cream-100 hover:border-mustang-gold hover:bg-mustang-gold/10 transition-all duration-300"
             data-cursor-label="Inquire"
           >
-            Distributors
+            Inquire
           </Link>
         </div>
 
@@ -103,7 +103,7 @@ export function Header() {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-0 top-[72px] bg-mustang-950/98 backdrop-blur-2xl z-40 px-8 py-12 flex flex-col justify-between border-t border-mustang-gold/20">
-          <nav className="flex flex-col gap-6">
+          <nav className="flex flex-col gap-6" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -118,11 +118,11 @@ export function Header() {
 
           <div className="pt-8 border-t border-white/10 flex flex-col gap-4">
             <Link
-              href="/dealers"
+              href="/contact"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full text-center py-3 rounded-full bg-mustang-gold text-mustang-950 font-medium text-xs tracking-widest uppercase"
             >
-              Distributor Inquiries
+              Contact &amp; Allocations
             </Link>
             <p className="text-[10px] text-center text-mustang-cream-400 tracking-wider">
               {BRAND.legalWarning}

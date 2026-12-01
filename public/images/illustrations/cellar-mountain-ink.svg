@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="cellarWash" cx="35%" cy="55%" r="60%">
+      <stop offset="0%" stop-color="#8D2838" stop-opacity="0.16" />
+      <stop offset="55%" stop-color="#2B1B1E" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#090707" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ridgeInk" x1="0" y1="180" x2="0" y2="850" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2" stop-opacity="0.14" />
+      <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#090707" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#cellarWash)" />
+
+  <!-- Ink-wash layered ridges -->
+  <path
+    d="M0 510 L170 390 L330 445 L520 265 L710 385 L910 215 L1120 355 L1330 250 L1600 410 L1600 900 L0 900 Z"
+    fill="url(#ridgeInk)"
+  />
+  <path
+    d="M0 610 C220 555 430 620 680 540 C930 460 1160 560 1600 490 L1600 900 L0 900 Z"
+    fill="#171615"
+    fill-opacity="0.45"
+  />
+
+  <!-- Stone cellar archway & oak barrel silhouette motifs -->
+  <g stroke="#D4AF37" stroke-opacity="0.22" stroke-width="1.4">
+    <path d="M240 860 L240 540 C240 390 360 320 480 320 C600 320 720 390 720 540 L720 860" />
+    <path d="M275 860 L275 550 C275 420 375 360 480 360 C585 360 685 420 685 550 L685 860" stroke-dasharray="6 8" />
+
+    <!-- Subtle barrel rings inside arch -->
+    <ellipse cx="480" cy="675" rx="95" ry="62" stroke-opacity="0.18" />
+    <ellipse cx="480" cy="675" rx="74" ry="48" stroke-opacity="0.14" />
+    <ellipse cx="480" cy="675" rx="34" ry="22" stroke-opacity="0.18" />
+  </g>
+</svg>

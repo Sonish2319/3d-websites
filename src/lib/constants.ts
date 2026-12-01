@@ -16,12 +16,10 @@ export const BRAND = {
 };
 
 export const NAV_LINKS = [
-  { label: "The Wine", href: "/wine" },
-  { label: "Origin & Terroir", href: "/story" },
-  { label: "Himalayan Craft", href: "/craft" },
-  { label: "Cellar Visit", href: "/visit" },
-  { label: "Journal", href: "/journal" },
-  { label: "Dealers", href: "/dealers" },
+  { label: "Home", href: "/" },
+  { label: "Terroir", href: "/#terroir" },
+  { label: "Moments", href: "/#moments" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const TASTING_NOTES = {
@@ -47,26 +45,26 @@ export const CRAFT_STEPS = [
     step: "01",
     title: "High-Altitude Hand Harvest",
     description: "Terraced mountain vineyards tended by hand on the steep windward slopes of Kagbeni and Marpha.",
-    stat: "Manual Selection"
+    stat: "Manual Selection",
   },
   {
     step: "02",
     title: "Glacial Wash & Gravity Sort",
     description: "Bathed in pristine meltwater originating from the Nilgiri snowfields, preserved by natural alpine chill.",
-    stat: "Pure Alpine Purity"
+    stat: "Pure Alpine Purity",
   },
   {
     step: "03",
     title: "Slow Cold Fermentation",
     description: "The thin, cold Himalayan mountain air slows yeast metabolism, locking in exquisite floral terpenes.",
-    stat: "28-Day Native Ferment"
+    stat: "28-Day Native Ferment",
   },
   {
     step: "04",
     title: "Himalayan Stone Maturation",
     description: "Barrels rest inside centuries-old mountain stone cellars where stable humidity and mountain silence impart depth.",
-    stat: "18 Months French Oak"
-  }
+    stat: "18 Months French Oak",
+  },
 ];
 
 export const LEGAL_AGES_BY_REGION: Record<string, number> = {

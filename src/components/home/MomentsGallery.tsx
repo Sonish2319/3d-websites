@@ -196,6 +196,7 @@ export function MomentsGallery() {
   return (
     <>
       <section
+        id="moments"
         ref={containerRef}
         className="relative bg-mustang-950 text-mustang-cream-100 overflow-hidden border-t border-mustang-gold/15 py-24 lg:py-0"
       >

@@ -8,7 +8,6 @@ import { AgeGateModal } from "@/components/common/AgeGateModal";
 import { ToastProvider } from "@/components/common/ToastProvider";
 import { Header } from "@/components/common/Header";
 import { Footer } from "@/components/common/Footer";
-import { BRAND } from "@/lib/constants";
 
 const serifFont = Cormorant_Garamond({
   subsets: ["latin"],

@@ -1,10 +1,8 @@
 import React from "react";
 import { HeroVideoScrub } from "@/components/home/HeroVideoScrub";
-import { OriginTerroirSection } from "@/components/home/OriginTerroirSection";
-import { ProductShowcase } from "@/components/home/ProductShowcase";
-import { CraftingSection } from "@/components/home/CraftingSection";
+import { TerroirPourSequence } from "@/components/story/TerroirPourSequence";
 import { MomentsGallery } from "@/components/home/MomentsGallery";
-import { DealerContactSection } from "@/components/home/DealerContactSection";
+import { AllocationBanner } from "@/components/home/AllocationBanner";
 
 export default function HomePage() {
   return (
@@ -12,20 +10,14 @@ export default function HomePage() {
       {/* 1. Cinematic Hero with Pinned Video Scrub */}
       <HeroVideoScrub />
 
-      {/* 2. Origin & Trans-Himalayan Terroir */}
-      <OriginTerroirSection />
+      {/* 2. Master Pinned 700vh Sequence: Trans-Himalayan Terroir -> The Pour */}
+      <TerroirPourSequence />
 
-      {/* 3. Signature Vintage Product Showcase with Interactive Depth Parallax */}
-      <ProductShowcase />
-
-      {/* 4. Crafting Process & Vinification Milestones */}
-      <CraftingSection />
-
-      {/* 5. Moments Gallery (Fake Horizontal Pin Scroll) */}
+      {/* 3. Moments Gallery (Horizontal Pin Scroll + Lightbox) */}
       <MomentsGallery />
 
-      {/* 6. Dealer & Collector Allocation Inquiries */}
-      <DealerContactSection />
+      {/* 4. Invitation to Contact & Allocation Page */}
+      <AllocationBanner />
     </div>
   );
 }

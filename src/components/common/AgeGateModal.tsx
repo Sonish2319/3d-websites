@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { BRAND, LEGAL_AGES_BY_REGION } from "@/lib/constants";
+import { BRAND } from "@/lib/constants";
 import { gooeyToast } from "goey-toast";
 import { ShieldCheck, AlertCircle } from "lucide-react";
 

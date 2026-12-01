@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import Image from "next/image";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { BRAND } from "@/lib/constants";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ChevronDown, Sparkles } from "lucide-react";
@@ -151,18 +150,18 @@ export function HeroVideoScrub() {
 
           <div className="mt-12 flex items-center gap-4 pointer-events-auto">
             <Link
-              href="#showcase"
+              href="/#terroir"
               className="py-3 px-8 rounded-full bg-mustang-gold text-mustang-950 font-medium text-xs tracking-widest uppercase hover:bg-mustang-gold-light transition-all duration-300 shadow-xl"
               data-cursor-label="Discover"
             >
               Explore Vintage
             </Link>
             <Link
-              href="/story"
+              href="/contact"
               className="py-3 px-8 rounded-full border border-mustang-cream-300/40 text-mustang-cream-100 hover:border-mustang-gold hover:text-mustang-gold text-xs tracking-widest uppercase transition-all duration-300 backdrop-blur-sm"
-              data-cursor-label="Story"
+              data-cursor-label="Inquire"
             >
-              The Terroir
+              Inquire
             </Link>
           </div>
 

@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import Image from "next/image";
-import { gsap } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { BRAND } from "@/lib/constants";
+import { SEQUENCE_CONFIG } from "@/config/sequence.config";
 
 interface WineGlassLoaderProps {
   onComplete?: () => void;
@@ -13,7 +14,6 @@ export function WineGlassLoader({ onComplete }: WineGlassLoaderProps) {
   const [progress, setProgress] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const loaderRef = useRef<HTMLDivElement>(null);
-  const liquidRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -30,21 +30,24 @@ export function WineGlassLoader({ onComplete }: WineGlassLoaderProps) {
     const minDuration = 2200; // Minimum 2.2s for cinematic feel
     let animationFrameId: number;
     let assetsLoaded = false;
+    let assetRatio = 0;
 
-    // Track real assets: key images, document fonts, hero video
+    // Track real assets: document fonts, hero images, and pinned sequence illustrations
     const checkAssets = async () => {
       try {
-        // Wait for document fonts
         if (document.fonts) {
           await document.fonts.ready;
         }
 
-        // Preload key images
         const imagesToLoad = [
           "/images/ui/mustang-crest.svg",
           "/images/bottles/mustang-bottle-isolated.jpg",
           "/images/hero/poster.webp",
+          ...SEQUENCE_CONFIG.assets.preloadList,
         ];
+
+        let completed = 0;
+        const total = imagesToLoad.length;
 
         await Promise.all(
           imagesToLoad.map(
@@ -52,38 +55,51 @@ export function WineGlassLoader({ onComplete }: WineGlassLoaderProps) {
               new Promise((resolve) => {
                 const img = new window.Image();
                 img.src = src;
-                img.onload = resolve;
-                img.onerror = resolve; // Don't block forever if an image fails
+                const finish = () => {
+                  completed += 1;
+                  assetRatio = completed / total;
+                  resolve(undefined);
+                };
+                img.onload = finish;
+                img.onerror = finish;
               })
           )
         );
 
         assetsLoaded = true;
-      } catch (e) {
+        assetRatio = 1;
+      } catch {
         assetsLoaded = true;
+        assetRatio = 1;
       }
     };
 
     checkAssets();
 
-    // Progress update loop combining asset readiness and minimum duration
+    // Progress update loop combining real sequence asset readiness and minimum duration
     const updateProgress = (now: number) => {
       const elapsed = now - startTime;
       const timeProgress = Math.min(100, (elapsed / minDuration) * 100);
-      
-      // If assets are loaded, we can advance up to 100%, otherwise cap at 90%
-      const targetProgress = assetsLoaded ? timeProgress : Math.min(88, timeProgress);
+      const assetWeighted = assetRatio * 100;
 
+      const targetProgress = assetsLoaded
+        ? timeProgress
+        : Math.min(88, timeProgress * 0.65 + assetWeighted * 0.35);
+
+      let reachedEnd = false;
       setProgress((prev) => {
         const next = Math.max(prev, Math.round(targetProgress));
         if (next >= 100 && assetsLoaded && elapsed >= minDuration) {
+          reachedEnd = true;
           return 100;
         }
         return next;
       });
 
-      if (elapsed < minDuration || !assetsLoaded || progress < 100) {
+      if (!reachedEnd && (elapsed < minDuration || !assetsLoaded)) {
         animationFrameId = requestAnimationFrame(updateProgress);
+      } else if (assetsLoaded && elapsed >= minDuration) {
+        setProgress(100);
       }
     };
 
@@ -92,7 +108,7 @@ export function WineGlassLoader({ onComplete }: WineGlassLoaderProps) {
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
-  }, [onComplete, progress]);
+  }, [onComplete]);
 
   // When progress reaches 100%, execute outro animation
   useEffect(() => {
@@ -103,7 +119,7 @@ export function WineGlassLoader({ onComplete }: WineGlassLoaderProps) {
         onComplete: () => {
           setIsVisible(false);
           onComplete?.();
-          // Notify any listening components
+          ScrollTrigger.refresh();
           window.dispatchEvent(new CustomEvent("mustang_loader_finished"));
         },
       });

@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { BRAND } from "@/lib/constants";
 
 export const metadata = {
   title: "Privacy Policy | MUSTANG Nepal Himalaya",
